@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 For Hana</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f7c6d9, #a3b18a);
+    overflow:hidden;
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    animation: floatUp 6s linear infinite;
+    font-size:18px;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* LOGIN */
+#loginPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{ color:#6b8f71; }
+
+button{
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#f7c6d9;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#a3b18a;
+    color:white;
+}
+
+#secretBtn{
+    display:none;
+    opacity:0;
+    transition:0.6s;
+}
+
+/* POPUP */
+#popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:32px;
+    text-align:center;
+    z-index:999;
+}
+
+/* LOVE PAGE */
+#lovePage{
+    display:none;
+    text-align:center;
+    padding:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(10,1fr);
+    gap:6px;
+    margin-top:20px;
+}
+
+.card{
+    height:40px;
+    background:white;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    cursor:pointer;
+    filter:blur(2px);
+    transition:0.4s;
+}
+
+.card.revealed{
+    filter:blur(0);
+    background:#fff0f6;
+    transform:scale(1.05);
+}
+
+/* END SCREEN */
+#endScreen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg, #f7c6d9, #a3b18a);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    z-index:9999;
+}
+
+#typedText{
+    font-size:22px;
+    color:#fff;
+    max-width:500px;
+    line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b6b8f6b2.mp3?filename=romantic-ambient-piano-112199.mp3">
+</audio>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div class="box">
+        <h2>What’s Ayan’s fav thing in the world?</h2>
+
+        <button onclick="wrong()">Sports</button>
+        <button onclick="wrong()">Sleep</button>
+        <button onclick="wrong()">Food</button>
+        <button onclick="wrong()">Gym</button>
+
+        <button id="secretBtn" onclick="correct()">obv u pagal 💖</button>
+    </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup">I lovee you jaanu 💖</div>
+
+<!-- LOVE PAGE -->
+<div id="lovePage">
+    <h2>💖 100 Reasons I Love You 💖</h2>
+    <div class="grid" id="grid"></div>
+</div>
+
+<!-- END SCREEN -->
+<div id="endScreen">
+    <div id="typedText"></div>
+</div>
+
+<script>
+
+let wrongClicks = 0;
+
+/* hearts */
+function createHearts(){
+    setInterval(()=>{
+        let h = document.createElement("div");
+        h.className="heart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*100+"vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },300);
+}
+createHearts();
+
+function wrong(){
+    wrongClicks++;
+    if(wrongClicks >= 4){
+        let btn = document.getElementById("secretBtn");
+        btn.style.display="block";
+        setTimeout(()=>btn.style.opacity="1",50);
+    }
+}
+
+function correct(){
+    document.getElementById("music").play();
+    document.getElementById("popup").style.display="flex";
+
+    setTimeout(()=>{
+        document.getElementById("popup").style.display="none";
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("lovePage").style.display="block";
+        generateCards();
+    },2500);
+}
+
+function generateCards(){
+    let grid = document.getElementById("grid");
+
+    for(let i=1;i<=100;i++){
+        let div = document.createElement("div");
+        div.className="card";
+        div.innerText="💌";
+
+        div.onclick=function(){
+            div.classList.add("revealed");
+            div.innerText="I love you reason #" + i;
+
+            if(i === 100){
+                setTimeout(showEnding,800);
+            }
+        }
+
+        grid.appendChild(div);
+    }
+}
+
+/* ENDING */
+function showEnding(){
+    document.getElementById("endScreen").style.display="flex";
+
+    let text =
+`And that’s just 100 reasons… but truth is, I don’t need reasons.
+
+You’re my jaanu, my darling, my sweetheart… and my forever person.
+
+After everything — even after time, distance, and years — you still came back to me.
+
+I don’t know what I did to deserve you… but I’ll spend my life never losing you again. 💖`;
+
+    let i=0;
+    function type(){
+        if(i < text.length){
+            document.getElementById("typedText").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type,30);
+        } else {
+            heartBurst();
+        }
+    }
+    type();
+}
+
+function heartBurst(){
+    for(let i=0;i<50;i++){
+        let h=document.createElement("div");
+        h.innerHTML="💖";
+        h.style.position="fixed";
+        h.style.left=Math.random()*100+"vw";
+        h.style.top="50vh";
+        h.style.fontSize=(15+Math.random()*20)+"px";
+        h.style.animation="floatUp 3s linear forwards";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
